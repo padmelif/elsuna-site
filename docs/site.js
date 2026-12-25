@@ -5,11 +5,15 @@ const done=s=>{say(s);y.hidden=n.hidden=true;a.hidden=false;a.focus({preventScro
 y.onclick=()=>done(p.dataset.yes);n.onclick=()=>done(p.dataset.no);
 a.onclick=()=>{a.hidden=true;y.hidden=n.hidden=false;y.disabled=n.disabled=true;rows.forEach(r=>r.classList.add('w'));say(p.dataset.run);
 rows.forEach((r,i)=>setTimeout(()=>{r.classList.remove('w');if(i===rows.length-1){m.replaceChildren(...first.cloneNode(true).childNodes);y.disabled=n.disabled=false}},700*(i+1)))}});
-document.querySelectorAll('form[data-to]').forEach(f=>{const K='pt-form',els=[...f.querySelectorAll('input,select,textarea')],box=f.querySelector('.ready'),cp=f.querySelector('.c');
+document.querySelectorAll('form[data-to]').forEach(f=>{const K='pt-form',els=[...f.querySelectorAll('input,select,textarea')],box=f.querySelector('.ready');
 try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');els.forEach(e=>{if(e.tagName!=='SELECT'&&o[e.name])e.value=o[e.name]})}catch{}
 f.oninput=()=>{box.hidden=true;try{sessionStorage.setItem(K,JSON.stringify(Object.fromEntries(els.map(e=>[e.name,e.value]))))}catch{}};
-f.onsubmit=e=>{e.preventDefault();const txt=els.filter(x=>x.value).map(x=>x.labels[0].firstChild.textContent.trim()+': '+x.value).join('\n');
-f.querySelector('.ready a').href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Parlak Teknoloji: '+f.dataset.sub)+'&body='+encodeURIComponent(txt);box.hidden=false;cp.onclick=()=>navigator.clipboard?.writeText(txt).then(()=>cp.textContent=cp.dataset.ok,()=>{});box.scrollIntoView({block:'nearest'})}});
+const say=ok=>{const [h,t]=(ok?box.dataset.ok:box.dataset.err).split('|'),p=document.createElement('p'),b=document.createElement('b');b.textContent=h;p.append(b,' '+t+' ');if(!ok){const a=document.createElement('a');a.href='mailto:'+f.dataset.to;a.textContent=f.dataset.to;p.append(a)}box.replaceChildren(p);box.classList.toggle('ok',ok);box.hidden=false;box.scrollIntoView({block:'nearest'})};
+f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button'),old=btn.textContent,data={_subject:'Parlak Teknoloji: '+f.dataset.sub,_template:'table',_honey:f.elements._honey.value};
+els.forEach(x=>{if(x.name[0]!=='_'&&x.value)data[x.name==='eposta'?'email':x.labels[0].firstChild.textContent.trim()]=x.value});
+btn.disabled=true;btn.textContent=btn.dataset.busy;let ok=false;
+try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000),res=await fetch('https://formsubmit.co/ajax/'+f.dataset.to,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});clearTimeout(tm);ok=res.ok&&String((await res.json()).success)==='true'}catch{}
+btn.disabled=false;btn.textContent=old;if(ok){f.reset();try{sessionStorage.removeItem(K)}catch{}}say(ok)}});
 document.querySelectorAll('.acc').forEach(a=>{const ss=[...a.children];ss.forEach(x=>x.firstElementChild.onclick=()=>ss.forEach(y=>{y.classList.toggle('on',y===x);y.firstElementChild.setAttribute('aria-expanded',y===x)}))});
 document.querySelectorAll('.arr').forEach(a=>{const u=a.closest('.in').querySelector('.sto'),go=d=>u.scrollBy({left:d*(u.firstElementChild.offsetWidth+18),behavior:'smooth'});a.children[0].onclick=()=>go(-1);a.children[1].onclick=()=>go(1)});
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;

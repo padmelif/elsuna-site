@@ -1,7 +1,7 @@
 """Parlak Teknoloji sitesi. Çalıştır: python3 build.py
 docs/        -> yayınlanan sayfalar (Türkçe kökte, İngilizce /en/ altında)
 preview.html -> aynı içerik tek dosyada, önizleme için"""
-import os, shutil
+import hashlib, os, shutil
 
 PAGES = {  # anahtar: (tr yolu, en yolu, tr menü, en menü)
  'home': ('', 'en', 'Ana sayfa', 'Home'),
@@ -15,11 +15,12 @@ PAGES = {  # anahtar: (tr yolu, en yolu, tr menü, en menü)
  'experience': ('deneyim', 'en/experience', 'Deneyim', 'Experience'),
  'about': ('hakkinda', 'en/about', 'Hakkında', 'About'),
  'contact': ('iletisim', 'en/contact', 'İletişim', 'Contact'),
+ 'privacy': ('aydinlatma-metni', 'en/privacy', 'Aydınlatma metni', 'Privacy notice'),
 }
 MAIL, TEL, TELH = 'info@parlakteknoloji.com', '+90 532 716 28 74', '+905327162874'
 LINKEDIN = 'https://www.linkedin.com/in/eelif-parlak/'
 MODE = 'site'
-MENU = [k for k in PAGES if not (k[0] == 's' and k[1:].isdigit())]
+MENU = [k for k in PAGES if k != 'privacy' and not (k[0] == 's' and k[1:].isdigit())]
 
 def href(k, l):
     p = PAGES[k][0 if l == 'tr' else 1]
@@ -83,10 +84,11 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--gold);outline-offset:
 .who .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px 72px}.who .t p{margin-top:14px;font-size:18px}.r{color:var(--soft)}
 .why{margin-top:22px}.why li{padding:15px 0;border-top:1px solid var(--line)}.why p{color:var(--soft);margin-top:4px}
 .faq{border-top:1px solid var(--line)}.faq:last-child{border-bottom:1px solid var(--line)}h2+.faq{margin-top:22px}.faq summary{cursor:pointer;padding:16px 36px 16px 0;font-size:19px;font-weight:700;position:relative;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:26px;font-weight:500;color:var(--link)}.faq[open] summary::after{content:"–"}.faq p{padding:0 36px 18px 0;color:var(--soft)}
-.con .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 72px}.con form{display:grid;align-items:end;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.con .w{grid-column:1/-1}.con label{font-weight:600}.con input,.con select,.con textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);font:400 17px/1.4 "Hanken Grotesk",system-ui,sans-serif}.con button{border:0;font-size:17px;font-family:inherit;cursor:pointer}.con form>button{justify-self:start;min-width:220px}.ready{background:var(--tint);border-radius:10px;padding:18px}.ready .go{margin-top:14px}
+.con .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 72px}.con form{display:grid;align-items:end;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.con .w{grid-column:1/-1}.con label{font-weight:600}.con input,.con select,.con textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);font:400 17px/1.4 "Hanken Grotesk",system-ui,sans-serif}.hp{display:none!important}.kv{font-size:16px;color:var(--soft)}.ready.ok{background:light-dark(#dcefe3,#173a2a)}.con button:disabled{opacity:.6;cursor:default}
+.con button{border:0;font-size:17px;font-family:inherit;cursor:pointer}.con form>button{justify-self:start;min-width:220px}.ready{background:var(--tint);border-radius:10px;padding:18px}.ready .go{margin-top:14px}
 .con dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}.con dt{color:var(--soft)}.con dd{font-size:clamp(18px,1.6vw,21px);font-weight:700;overflow-wrap:anywhere}.con ul{margin-top:14px}.con li{padding:11px 0;border-top:1px solid var(--line)}
 .cta{background:light-dark(#16264a,#1b3358);color:#fff;padding:28px max(5vw,18px)}.cta .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}.cta p{font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.015em;line-height:1.2}.cta .btn{background:#fff;color:#16264a}
-.end{background:#0e1932;color:#b7c3d9;padding:52px max(5vw,18px) 26px;font-size:16px}.end .g{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px 44px}.end h3{font-size:16px;font-weight:500;color:#b7c3d9;margin-bottom:8px}.end .g div>a:not(.logo){display:block;color:#fff;text-decoration:none;padding:6px 0;overflow-wrap:anywhere}.end .g div>a:hover{text-decoration:underline}.end .z{border-top:1px solid #2b3a60;margin-top:36px;padding-top:18px;font-size:15px}
+.end{background:#0e1932;color:#b7c3d9;padding:52px max(5vw,18px) 26px;font-size:16px}.end .g{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px 44px}.end h3{font-size:16px;font-weight:500;color:#b7c3d9;margin-bottom:8px}.end .g div>a:not(.logo){display:block;color:#fff;text-decoration:none;padding:6px 0;overflow-wrap:anywhere}.end .g div>a:hover{text-decoration:underline}.end .z a{margin-left:16px}.end .z{border-top:1px solid #2b3a60;margin-top:36px;padding-top:18px;font-size:15px}
 @media(max-width:860px){.end .g{grid-template-columns:repeat(2,minmax(0,1fr))}.end .g>:first-child{grid-column:1/-1}}
 @media(max-width:1000px){.mod{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums>:first-child{grid-column:1/-1}}
@@ -205,22 +207,34 @@ def body(k, l):
         sub = t('Parlak%20Teknoloji%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme', 'Parlak%20Teknoloji%20first%20call')
         F = lambda n, a, x='', y='text': f'<label for="{n}-{l}">{a}<input id="{n}-{l}" name="{n}" type="{y}" {x}></label>'
         opt = ''.join(f'<option>{x[0]}</option>' for x in S)
-        return head(t('Projenizi birlikte konuşalım', 'Let’s talk about your project'), t('Kalite, teslimat ya da süreç otomasyonu konusunda bir ihtiyacınız varsa kısaca anlatın. Size en uygun çalışma modelini birlikte belirleyelim.', 'If you have a need in quality, delivery or process automation, tell us briefly. Together we will find the engagement model that suits you best.')) + f'''<section class="band con"><div class="in"><form data-to="{MAIL}" data-sub="{t('Görüşme talebi', 'Call request')}">
+        return head(t('Projenizi birlikte konuşalım', 'Let’s talk about your project'), t('Kalite, teslimat ya da süreç otomasyonu konusunda bir ihtiyacınız varsa kısaca anlatın. Size en uygun çalışma modelini birlikte belirleyelim.', 'If you have a need in quality, delivery or process automation, tell us briefly. Together we will find the engagement model that suits you best.')) + f'''<section class="band con"><div class="in"><form data-to="{MAIL}" data-sub="{t('Web sitesinden mesaj', 'Message from the website')}">
 {F('ad', t('Ad soyad', 'Full name'), 'required autocomplete="name"')}{F('sirket', t('Şirket', 'Company'), 'autocomplete="organization"')}{F('eposta', t('E-posta', 'E-mail'), 'required autocomplete="email"', 'email')}{F('telefon', t('Telefon (isteğe bağlı)', 'Phone (optional)'), 'autocomplete="tel"', 'tel')}
 <label class="w" for="hizmet-{l}">{t('İlgilendiğiniz hizmet', 'Service you are interested in')}<select id="hizmet-{l}" name="hizmet">{opt}<option>{t('Emin değilim', 'Not sure yet')}</option></select></label>
 <label class="w" for="mesaj-{l}">{t('Mesajınız', 'Your message')}<textarea id="mesaj-{l}" name="mesaj" rows="5" required></textarea></label>
-<button class="btn w">{t('Görüşme planlayın', 'Plan a call')}</button>
-<div class="w ready" hidden><p><b>{t('Mesajınız hazır, göndermek için son adım.', 'Your message is ready. One last step to send it.')}</b> {t('E-posta uygulamanızda açın ya da kopyalayıp şu adrese gönderin:', 'Open it in your e-mail app, or copy it and send it to:')} {MAIL}</p><div class="go"><a class="btn">{t('E-postada aç', 'Open in e-mail')}</a><button type="button" class="btn c" data-ok="{t('Kopyalandı', 'Copied')}">{t('Mesajı kopyala', 'Copy message')}</button></div></div></form>
+<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="w kv">{t('Bilgileriniz yalnızca size dönüş yapmak için kullanılır.', 'Your details are used only to get back to you.')} <a href="{href('privacy', l)}">{t('Aydınlatma metni', 'Privacy notice')}</a></p>
+<button class="btn w" data-busy="{t('Gönderiliyor', 'Sending')}">{t('Mesajı gönder', 'Send message')}</button>
+<div class="w ready" role="status" hidden data-ok="{t('Mesajınız ulaştı, teşekkür ederiz.|Yazdığınız e-posta adresinden size dönüş yapacağız.', 'Your message has arrived, thank you.|We will reply to the e-mail address you gave.')}" data-err="{t('Mesaj şu anda gönderilemedi.|Yazdıklarınız duruyor. Yeniden deneyebilir ya da bize doğrudan yazabilirsiniz:', 'The message could not be sent just now.|Your text is still here. You can try again or write to us directly:')}"></div></form>
 <dl><div><dt>{t('E-posta', 'E-mail')}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>{t('Telefon', 'Phone')}</dt><dd><a href="tel:{TELH}">{TEL}</a></dd></div><div><dt>LinkedIn</dt><dd><a href="{LINKEDIN}">Elif Parlak</a></dd></div><div><dt>{t('Konum', 'Location')}</dt><dd>{t('Ankara', 'Ankara, Türkiye')}</dd></div></dl></div></section>'''
+
+    if k == 'privacy':
+        it = [(t('Veri sorumlusu', 'Data controller'), t(f'Elif Parlak (Parlak Teknoloji), Ankara. İletişim: {MAIL}', f'Elif Parlak (Parlak Teknoloji), Ankara, Türkiye. Contact: {MAIL}')),
+              (t('Hangi veriler', 'What we collect'), t('İletişim formuna yazdığınız ad soyad, şirket, e-posta, telefon, ilgilendiğiniz hizmet ve mesajınız. Formda özel nitelikli kişisel veri paylaşmamanızı rica ederiz.', 'The name, company, e-mail, phone, service of interest and message you enter in the contact form. Please do not share sensitive personal data in the form.')),
+              (t('Amaç ve hukuki sebep', 'Purpose and legal basis'), t('Talebinizi yanıtlamak ve isterseniz teklif hazırlamak. Dayanak: 6698 sayılı Kanun’un 5. maddesindeki sözleşmenin kurulması ve meşru menfaat sebepleri.', 'To answer your request and prepare a proposal if you want one. Basis: steps towards a contract and legitimate interest under Article 5 of Turkish Law No. 6698.')),
+              (t('Aktarım', 'Transfers'), t('Form mesajları, yurt dışında bulunan FormSubmit hizmeti üzerinden e-posta olarak iletilir. Hizmet, gönderimleri 30 gün sakladığını belirtiyor. Site GitHub Pages üzerinde yayınlanır ve yazı tipi Google Fonts’tan yüklenir; bu hizmetler bağlantı için IP adresinizi görebilir.', 'Form messages reach us by e-mail through FormSubmit, a service located abroad, which states that it keeps submissions for 30 days. The site is hosted on GitHub Pages and loads its font from Google Fonts; these services may see your IP address in order to connect.')),
+              (t('Saklama', 'Retention'), t('Yazışmalar, talebiniz sonuçlanıp saklama gereği kalmadığında silinir.', 'Correspondence is deleted once your request is closed and there is no longer a need to keep it.')),
+              (t('Çerezler', 'Cookies'), t('Bu site reklam ya da izleme çerezi kullanmaz.', 'This site does not use advertising or tracking cookies.')),
+              (t('Haklarınız', 'Your rights'), t(f'Kanun’un 11. maddesi uyarınca verilerinize erişmeyi, düzeltilmesini ya da silinmesini isteyebilirsiniz. {MAIL} adresine yazmanız yeterlidir.', f'Under Article 11 of the Law you can ask for access to your data, or for its correction or deletion. Just write to {MAIL}.'))]
+        return head(t('Kişisel verilerin korunması aydınlatma metni', 'Privacy notice'), t('İletişim formunu kullandığınızda bilgilerinizi nasıl işlediğimiz.', 'How we handle your details when you use the contact form.')) + band(rows(it))
 
 def page(k, l):
     t = pick(l); o = 'en' if l == 'tr' else 'tr'
     cur = lambda x: ' aria-current="page"' if x == k or (x == 'services' and k in ('s0', 's1', 's2', 's3')) else ''
     links = lambda ks: ''.join(f'<a href="{href(x, l)}"{cur(x)}>{PAGES[x][2 if l == "tr" else 3]}</a>' for x in ks)
     lang = ''.join(f'<a href="{href(k, x)}" lang="{x}" aria-label="{n}"{" aria-current=true" if x == l else ""}>{x.upper()}</a>' for x, n in (('tr', 'Türkçe'), ('en', 'English')))
-    cta = '' if k == 'contact' else f'<section class="cta"><div class="in"><p>{t("Sizi en çok ne yavaşlatıyor? Birlikte bakalım.", "What slows you down the most? Let’s look at it together.")}</p><a class="btn" href="{href("contact", l)}">{t("İletişime geçin", "Get in touch")}</a></div></section>'
+    cta = '' if k in ('contact', 'privacy') else f'<section class="cta"><div class="in"><p>{t("Sizi en çok ne yavaşlatıyor? Birlikte bakalım.", "What slows you down the most? Let’s look at it together.")}</p><a class="btn" href="{href("contact", l)}">{t("İletişime geçin", "Get in touch")}</a></div></section>'
     return f'''<header class="top"><div class="in"><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><nav aria-label="{t('Ana menü', 'Main menu')}">{links(MENU[1:])}</nav><div class="lang">{lang}</div><details class="menu"><summary aria-label="{t('Menü', 'Menu')}"><i></i><i></i><i></i></summary><div>{links(MENU)}</div></details></div></header>
-<main>{body(k, l)}</main>{cta}<footer class="end"><div class="in"><div class="g"><div><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><p>{t('Sürprizsiz teslimat, parlak sonuçlar.', 'No surprises, bright results.')}</p></div><div><h3>{t('Hizmetler', 'Services')}</h3>{links(['s0', 's1', 's2', 's3'])}</div><div><h3>{t('Firma', 'Company')}</h3>{links(['approach', 'models', 'experience', 'about'])}</div><div><h3>{t('İletişim', 'Contact')}</h3><a href="mailto:{MAIL}">{MAIL}</a><a href="tel:{TELH}">{TEL}</a><a href="{LINKEDIN}">LinkedIn</a></div></div><div class="z">© 2026 Parlak Teknoloji, Ankara</div></div></footer>'''
+<main>{body(k, l)}</main>{cta}<footer class="end"><div class="in"><div class="g"><div><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><p>{t('Sürprizsiz teslimat, parlak sonuçlar.', 'No surprises, bright results.')}</p></div><div><h3>{t('Hizmetler', 'Services')}</h3>{links(['s0', 's1', 's2', 's3'])}</div><div><h3>{t('Firma', 'Company')}</h3>{links(['approach', 'models', 'experience', 'about'])}</div><div><h3>{t('İletişim', 'Contact')}</h3><a href="mailto:{MAIL}">{MAIL}</a><a href="tel:{TELH}">{TEL}</a><a href="{LINKEDIN}">LinkedIn</a></div></div><div class="z">© 2026 Parlak Teknoloji, Ankara <a href="{href('privacy', l)}">{t('Aydınlatma metni', 'Privacy notice')}</a></div></div></footer>'''
 
 JS = '''{
 document.querySelectorAll('.pan').forEach(p=>{const q=s=>p.querySelector(s),rows=[...p.querySelectorAll('li')],y=q('.y'),n=q('.n'),a=q('.a'),m=q('.gate p'),first=m.cloneNode(true);
@@ -229,11 +243,15 @@ const done=s=>{say(s);y.hidden=n.hidden=true;a.hidden=false;a.focus({preventScro
 y.onclick=()=>done(p.dataset.yes);n.onclick=()=>done(p.dataset.no);
 a.onclick=()=>{a.hidden=true;y.hidden=n.hidden=false;y.disabled=n.disabled=true;rows.forEach(r=>r.classList.add('w'));say(p.dataset.run);
 rows.forEach((r,i)=>setTimeout(()=>{r.classList.remove('w');if(i===rows.length-1){m.replaceChildren(...first.cloneNode(true).childNodes);y.disabled=n.disabled=false}},700*(i+1)))}});
-document.querySelectorAll('form[data-to]').forEach(f=>{const K='pt-form',els=[...f.querySelectorAll('input,select,textarea')],box=f.querySelector('.ready'),cp=f.querySelector('.c');
+document.querySelectorAll('form[data-to]').forEach(f=>{const K='pt-form',els=[...f.querySelectorAll('input,select,textarea')],box=f.querySelector('.ready');
 try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');els.forEach(e=>{if(e.tagName!=='SELECT'&&o[e.name])e.value=o[e.name]})}catch{}
 f.oninput=()=>{box.hidden=true;try{sessionStorage.setItem(K,JSON.stringify(Object.fromEntries(els.map(e=>[e.name,e.value]))))}catch{}};
-f.onsubmit=e=>{e.preventDefault();const txt=els.filter(x=>x.value).map(x=>x.labels[0].firstChild.textContent.trim()+': '+x.value).join('\\n');
-f.querySelector('.ready a').href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Parlak Teknoloji: '+f.dataset.sub)+'&body='+encodeURIComponent(txt);box.hidden=false;cp.onclick=()=>navigator.clipboard?.writeText(txt).then(()=>cp.textContent=cp.dataset.ok,()=>{});box.scrollIntoView({block:'nearest'})}});
+const say=ok=>{const [h,t]=(ok?box.dataset.ok:box.dataset.err).split('|'),p=document.createElement('p'),b=document.createElement('b');b.textContent=h;p.append(b,' '+t+' ');if(!ok){const a=document.createElement('a');a.href='mailto:'+f.dataset.to;a.textContent=f.dataset.to;p.append(a)}box.replaceChildren(p);box.classList.toggle('ok',ok);box.hidden=false;box.scrollIntoView({block:'nearest'})};
+f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button'),old=btn.textContent,data={_subject:'Parlak Teknoloji: '+f.dataset.sub,_template:'table',_honey:f.elements._honey.value};
+els.forEach(x=>{if(x.name[0]!=='_'&&x.value)data[x.name==='eposta'?'email':x.labels[0].firstChild.textContent.trim()]=x.value});
+btn.disabled=true;btn.textContent=btn.dataset.busy;let ok=false;
+try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000),res=await fetch('https://formsubmit.co/ajax/'+f.dataset.to,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});clearTimeout(tm);ok=res.ok&&String((await res.json()).success)==='true'}catch{}
+btn.disabled=false;btn.textContent=old;if(ok){f.reset();try{sessionStorage.removeItem(K)}catch{}}say(ok)}});
 document.querySelectorAll('.acc').forEach(a=>{const ss=[...a.children];ss.forEach(x=>x.firstElementChild.onclick=()=>ss.forEach(y=>{y.classList.toggle('on',y===x);y.firstElementChild.setAttribute('aria-expanded',y===x)}))});
 document.querySelectorAll('.arr').forEach(a=>{const u=a.closest('.in').querySelector('.sto'),go=d=>u.scrollBy({left:d*(u.firstElementChild.offsetWidth+18),behavior:'smooth'});a.children[0].onclick=()=>go(-1);a.children[1].onclick=()=>go(1)});
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -253,7 +271,7 @@ DESC = {'tr': 'Yazılım kalitesi, teslimat yönetimi ve yapay zekâ destekli s�
 def build():
     global MODE
     MODE = 'site'; shutil.rmtree('docs', ignore_errors=True)
-    base = 'https://parlakteknoloji.com'; urls = []
+    base = 'https://parlakteknoloji.com'; urls = []; v_ = hashlib.md5((CSS + JS).encode()).hexdigest()[:8]  # önbellek eski dosyayı göstermesin
     for k, v in PAGES.items():
         for l in ('tr', 'en'):
             name = v[2 if l == 'tr' else 3]; title = 'Parlak Teknoloji' if k == 'home' else f'{name} | Parlak Teknoloji'
@@ -262,7 +280,7 @@ def build():
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
 <meta name="description" content="{DESC[l]}"><link rel="canonical" href="{u}"><link rel="alternate" hreflang="tr" href="{base}{href(k, 'tr')}"><link rel="alternate" hreflang="en" href="{base}{href(k, 'en')}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{DESC[l]}"><meta property="og:type" content="website"><meta property="og:url" content="{u}">
-{ICON}{FONT}<link rel="stylesheet" href="/stil.css"></head><body><div class="page">{page(k, l)}</div><script src="/site.js" defer></script></body></html>''')
+{ICON}{FONT}<link rel="stylesheet" href="/stil.css?v={v_}"></head><body><div class="page">{page(k, l)}</div><script src="/site.js?v={v_}" defer></script></body></html>''')
     open('docs/stil.css', 'w').write(CSS); open('docs/site.js', 'w').write(JS)
     open('docs/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>')
     open('docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
