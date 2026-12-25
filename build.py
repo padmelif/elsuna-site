@@ -18,7 +18,8 @@ PAGES = {  # anahtar: (tr yolu, en yolu, tr menü, en menü)
  'privacy': ('aydinlatma-metni', 'en/privacy', 'Aydınlatma metni', 'Privacy notice'),
 }
 MAIL, TEL, TELH = 'info@parlakteknoloji.com', '+90 532 716 28 74', '+905327162874'
-LINKEDIN = 'https://www.linkedin.com/in/eelif-parlak/'
+LINKEDIN = 'https://www.linkedin.com/in/eelif-parlak/'  # kişisel profil, yalnızca Hakkında sayfasında
+SAYFA = 'https://www.linkedin.com/company/parlak-teknoloji/'
 MODE = 'site'
 MENU = [k for k in PAGES if k != 'privacy' and not (k[0] == 's' and k[1:].isdigit())]
 
@@ -218,7 +219,7 @@ def body(k, l):
 <p class="w kv">{t('Bilgileriniz yalnızca size dönüş yapmak için kullanılır.', 'Your details are used only to get back to you.')} <a href="{href('privacy', l)}">{t('Aydınlatma metni', 'Privacy notice')}</a></p>
 <button class="btn w" data-busy="{t('Gönderiliyor', 'Sending')}">{t('Mesajı gönder', 'Send message')}</button>
 <div class="w ready" role="status" hidden data-ok="{t('Mesajınız ulaştı, teşekkür ederiz.|Yazdığınız e-posta adresinden size dönüş yapacağız.', 'Your message has arrived, thank you.|We will reply to the e-mail address you gave.')}" data-err="{t('Mesaj şu anda gönderilemedi.|Yazdıklarınız duruyor. Yeniden deneyebilir ya da bize doğrudan yazabilirsiniz:', 'The message could not be sent just now.|Your text is still here. You can try again or write to us directly:')}" data-pre="{t('Bu bir önizleme.|Mesaj gönderimi yalnızca parlakteknoloji.com adresinde çalışır.', 'This is a preview.|Messages can only be sent from parlakteknoloji.com.')}"></div></form>
-<dl><div><dt>{t('E-posta', 'E-mail')}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>{t('Telefon', 'Phone')}</dt><dd><a href="tel:{TELH}">{TEL}</a></dd></div><div><dt>LinkedIn</dt><dd><a href="{LINKEDIN}">Elif Parlak</a></dd></div><div><dt>{t('Konum', 'Location')}</dt><dd>{t('Ankara', 'Ankara, Türkiye')}</dd></div></dl></div></section>'''
+<dl><div><dt>{t('E-posta', 'E-mail')}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>{t('Telefon', 'Phone')}</dt><dd><a href="tel:{TELH}">{TEL}</a></dd></div><div><dt>LinkedIn</dt><dd><a href="{SAYFA}">Parlak Teknoloji</a></dd></div><div><dt>{t('Konum', 'Location')}</dt><dd>{t('Ankara', 'Ankara, Türkiye')}</dd></div></dl></div></section>'''
 
     if k == 'privacy':
         it = [(t('Veri sorumlusu', 'Data controller'), t(f'Elif Parlak (Parlak Teknoloji), Ankara. İletişim: {MAIL}', f'Elif Parlak (Parlak Teknoloji), Ankara, Türkiye. Contact: {MAIL}')),
@@ -237,7 +238,7 @@ def page(k, l):
     lang = ''.join(f'<a href="{href(k, x)}" lang="{x}" aria-label="{n}"{" aria-current=true" if x == l else ""}>{x.upper()}</a>' for x, n in (('tr', 'Türkçe'), ('en', 'English')))
     cta = '' if k in ('contact', 'privacy') else f'<section class="cta"><div class="in"><p>{t("Sizi en çok ne yavaşlatıyor? Birlikte bakalım.", "What slows you down the most? Let’s look at it together.")}</p><a class="btn" href="{href("contact", l)}">{t("İletişime geçin", "Get in touch")}</a></div></section>'
     return f'''<header class="top"><div class="in"><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><nav aria-label="{t('Ana menü', 'Main menu')}">{links(MENU[1:])}</nav><div class="lang">{lang}</div><details class="menu"><summary aria-label="{t('Menü', 'Menu')}"><i></i><i></i><i></i></summary><div>{links(MENU)}</div></details></div></header>
-<main>{body(k, l)}</main>{cta}<footer class="end"><div class="in"><div class="g"><div><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><p>{t('Sürprizsiz teslimat, parlak sonuçlar.', 'No surprises, bright results.')}</p></div><div><h3>{t('Hizmetler', 'Services')}</h3>{links(['s0', 's1', 's2', 's3'])}</div><div><h3>{t('Firma', 'Company')}</h3>{links(['approach', 'models', 'experience', 'about'])}</div><div><h3>{t('İletişim', 'Contact')}</h3><a href="mailto:{MAIL}">{MAIL}</a><a href="tel:{TELH}">{TEL}</a><a href="{LINKEDIN}">LinkedIn</a></div></div><div class="z">© 2026 Parlak Teknoloji, Ankara <a href="{href('privacy', l)}">{t('Aydınlatma metni', 'Privacy notice')}</a></div></div></footer>'''
+<main>{body(k, l)}</main>{cta}<footer class="end"><div class="in"><div class="g"><div><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><p>{t('Sürprizsiz teslimat, parlak sonuçlar.', 'No surprises, bright results.')}</p></div><div><h3>{t('Hizmetler', 'Services')}</h3>{links(['s0', 's1', 's2', 's3'])}</div><div><h3>{t('Firma', 'Company')}</h3>{links(['approach', 'models', 'experience', 'about'])}</div><div><h3>{t('İletişim', 'Contact')}</h3><a href="mailto:{MAIL}">{MAIL}</a><a href="tel:{TELH}">{TEL}</a><a href="{SAYFA}">LinkedIn</a></div></div><div class="z">© 2026 Parlak Teknoloji, Ankara <a href="{href('privacy', l)}">{t('Aydınlatma metni', 'Privacy notice')}</a></div></div></footer>'''
 
 JS = '''{
 document.querySelectorAll('.pan').forEach(p=>{const q=s=>p.querySelector(s),rows=[...p.querySelectorAll('li')],y=q('.y'),n=q('.n'),a=q('.a'),m=q('.gate p'),first=m.cloneNode(true);
