@@ -35,5 +35,6 @@ const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clie
 const loop=ms=>{if(!on)return;if(W)draw(ms+9000);requestAnimationFrame(loop)};
 new ResizeObserver(size).observe(c);size();
 if(!still)new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop)}else if(!v)on=false}).observe(c)});
+document.querySelectorAll('.alt').forEach(a=>{a.addEventListener('click',()=>document.activeElement.blur());a.addEventListener('keydown',e=>{if(e.key==='Escape')document.activeElement.blur()})});
 document.addEventListener('click',e=>document.querySelectorAll('.menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('a'))d.open=false}));
 }
