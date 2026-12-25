@@ -2,6 +2,7 @@
 docs/        -> yayınlanan sayfalar (Türkçe kökte, İngilizce /en/ altında)
 preview.html -> aynı içerik tek dosyada, önizleme için"""
 import datetime, hashlib, json, os, shutil
+from yazilar import YAZI
 
 PAGES = {  # anahtar: (tr yolu, en yolu, tr menü, en menü)
  'home': ('', 'en', 'Ana sayfa', 'Home'),
@@ -15,6 +16,8 @@ PAGES = {  # anahtar: (tr yolu, en yolu, tr menü, en menü)
  'experience': ('deneyim', 'en/experience', 'Deneyim', 'Experience'),
  'about': ('hakkinda', 'en/about', 'Hakkında', 'About'),
  'contact': ('iletisim', 'en/contact', 'İletişim', 'Contact'),
+ 'posts': ('yazilar', 'en/articles', 'Yazılar', 'Articles'),
+ 'p0': ('yazilar/go-no-go-karari', 'en/articles/go-no-go-decision', 'Go / no-go kararı', 'Go / no-go decision'),
  'privacy': ('aydinlatma-metni', 'en/privacy', 'Aydınlatma metni', 'Privacy notice'),
 }
 MAIL, TEL, TELH = 'info@parlakteknoloji.com', '+90 532 716 28 74', '+905327162874'
@@ -22,7 +25,7 @@ LINKEDIN = 'https://www.linkedin.com/in/eelif-parlak/'  # kişisel profil, yaln�
 SAYFA = 'https://www.linkedin.com/company/parlak-teknoloji/'
 OLCUM = '''<!-- Cloudflare Web Analytics: çerezsiz ziyaret sayımı --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc47c1d551e84a4494e7fb26b76d2563"}'></script>'''
 MODE = 'site'
-MENU = [k for k in PAGES if k != 'privacy' and not (k[0] == 's' and k[1:].isdigit())]
+MENU = [k for k in PAGES if k not in ('privacy', 'posts') and not k[1:].isdigit()]
 
 def href(k, l):
     p = PAGES[k][0 if l == 'tr' else 1]
@@ -88,6 +91,7 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--gold);outline-offset:
 .why{margin-top:22px}.why li{padding:15px 0;border-top:1px solid var(--line)}.why p{color:var(--soft);margin-top:4px}
 .faq{border-top:1px solid var(--line)}.faq:last-child{border-bottom:1px solid var(--line)}h2+.faq{margin-top:22px}.faq summary{cursor:pointer;padding:16px 36px 16px 0;font-size:19px;font-weight:700;position:relative;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:26px;font-weight:500;color:var(--link)}.faq[open] summary::after{content:"–"}.faq p{padding:0 36px 18px 0;color:var(--soft)}
 .con .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 72px}.con form{display:grid;align-items:start;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.con .w{grid-column:1/-1}.con label{font-weight:600}.con input,.con select,.con textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);font:400 17px/1.4 "Hanken Grotesk",system-ui,sans-serif}.er{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:light-dark(#b3261e,#ffb4ab)}.er[hidden]{display:none}.con [aria-invalid=true]{border-color:light-dark(#b3261e,#ffb4ab);box-shadow:0 0 0 1px light-dark(#b3261e,#ffb4ab)}.say{display:block;margin-top:6px;font-size:15px;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}.say.dolu{color:light-dark(#b3261e,#ffb4ab);font-weight:700}
+.yazi p,.yazi>div>ol,.yazi>div>ul:not(.uc){max-width:68ch}.yazi .in>p,.yazi li{font-size:clamp(17px,1.35vw,19px);line-height:1.7}.yazi .in>p+p{margin-top:16px}.yazi h2{margin-top:48px;margin-bottom:14px;font-size:clamp(24px,2.4vw,32px)}.yazi ol,.yazi .chk{margin:18px 0;padding:0;list-style:none;display:grid;gap:14px}.yazi ol{counter-reset:a}.yazi ol li{counter-increment:a;padding-left:48px;position:relative}.yazi ol li::before{content:counter(a);position:absolute;left:0;top:1px;width:31px;height:31px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center}.yazi .chk{gap:0;border-top:1px solid var(--line)}.yazi .chk li{padding:11px 0 11px 36px;position:relative;border-bottom:1px solid var(--line)}.yazi .chk li::before{content:'';position:absolute;left:2px;top:17px;width:17px;height:17px;border:2px solid var(--gold);border-radius:4px}.uc{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.uc li{background:var(--tint);border-radius:12px;padding:20px}.uc h3{font-size:20px;margin-bottom:6px}.uc p{font-size:17px;line-height:1.55}@media(max-width:760px){.uc{grid-template-columns:minmax(0,1fr)}}.yazi .vurgu{font-weight:700;font-size:clamp(20px,1.9vw,25px)!important;line-height:1.45!important;margin:28px 0;max-width:52ch!important}.kim{color:var(--soft)}.yazi .ilgi{margin-top:44px!important;padding-top:20px;border-top:1px solid var(--line)}.yl{list-style:none;padding:0}.yl li{padding:26px 0;border-top:1px solid var(--line);max-width:70ch}.yl time{color:var(--soft);font-size:16px}.yl h2{margin:6px 0}.yl p{color:var(--soft)}
 .hp{display:none!important}@media(max-width:560px){.con form{grid-template-columns:minmax(0,1fr)}}.kv{font-size:16px;color:var(--soft)}.ready.ok{background:light-dark(#dcefe3,#173a2a)}.con button:disabled{opacity:.6;cursor:default}
 .con button{border:0;font-size:17px;font-family:inherit;cursor:pointer}.con form>button{justify-self:start;min-width:220px}.ready{background:var(--tint);border-radius:10px;padding:18px}.ready .go{margin-top:14px}
 .con dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}.con dt{color:var(--soft)}.con dd{font-size:clamp(18px,1.6vw,21px);font-weight:700;overflow-wrap:anywhere}.con ul{margin-top:14px}.con li{padding:11px 0;border-top:1px solid var(--line)}
@@ -334,6 +338,20 @@ def body(k, l):
 <div class="w ready" role="status" hidden data-ok="{t('Mesajınız ulaştı, teşekkür ederiz.|Yazdığınız e-posta adresinden size dönüş yapacağız.', 'Your message has arrived, thank you.|We will reply to the e-mail address you gave.')}" data-err="{t('Mesaj şu anda gönderilemedi.|Yazdıklarınız duruyor. Yeniden deneyebilir ya da bize doğrudan yazabilirsiniz:', 'The message could not be sent just now.|Your text is still here. You can try again or write to us directly:')}" data-pre="{t('Bu bir önizleme.|Mesaj gönderimi yalnızca parlakteknoloji.com adresinde çalışır.', 'This is a preview.|Messages can only be sent from parlakteknoloji.com.')}"></div></form>
 <dl><div><dt>{t('E-posta', 'E-mail')}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>{t('Telefon', 'Phone')}</dt><dd><a href="tel:{TELH}">{TEL}</a></dd></div><div><dt>LinkedIn</dt><dd><a href="{SAYFA}">Parlak Teknoloji</a></dd></div><div><dt>{t('Konum', 'Location')}</dt><dd>{t('Ankara', 'Ankara, Türkiye')}</dd></div></dl></div></section>'''
 
+    n = 0 if l == 'tr' else 1
+    AY = ('Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık', 'January February March April May June July August September October November December')[n].split()
+    gun = lambda d: f'<time datetime="{d}">{int(d[8:])} {AY[int(d[5:7]) - 1]} {d[:4]}</time>'
+    if k == 'posts':
+        return head(t('Yazılar', 'Articles'), t('Yazılım kalitesi, sürüm yönetimi ve yapay zekâ üzerine, sahada işe yaramış yöntemler.', 'Methods that have worked in the field, on software quality, release management and AI.')) + band('<ul class="yl">' + ''.join(f'<li>{gun(y["tarih"])}<h2><a href="{href(p, l)}">{y["baslik"][n]}</a></h2><p>{y["ozet"][n]}</p></li>' for p, y in sorted(YAZI.items(), key=lambda x: x[1]['tarih'], reverse=True)) + '</ul>')
+    if k in YAZI:
+        y = YAZI[k]; o = []
+        for b in y['govde']:
+            if b[0] == 'h': o.append(f'<h2>{b[1 + n]}</h2>')
+            elif b[0] == 'p': o.append(f'<p>{b[1 + n]}</p>')
+            elif b[0] == 'not': o.append(f'<p class="vurgu">{b[1 + n]}</p>')
+            elif b[0] == 'uc': o.append('<ul class="uc">' + ''.join(f'<li><h3>{x[n]}</h3><p>{x[2 + n]}</p></li>' for x in b[1]) + '</ul>')
+            else: o.append(f'<{"ol" if b[0] == "ol" else "ul"}{" class=chk" if b[0] == "chk" else ""}>' + ''.join(f'<li>{x[n]}</li>' for x in b[1]) + f'</{"ol" if b[0] == "ol" else "ul"}>')
+        return head(y['baslik'][n], y['ozet'][n]) + f'''<article class="band yazi"><div class="in"><p class="kim">Elif Parlak, {gun(y["tarih"])}, {t(f"{y['sure']} dakikalık okuma", f"{y['sure']} minute read")}</p>{"".join(o)}<p class="ilgi">{t("İlgili hizmet:", "Related service:")} <a href="{href("s1", l)}">{t("Yazılım proje ve release yönetimi", "Software project and release management")}</a></p></div></article>'''
     if k == 'privacy':
         it = [(t('Veri sorumlusu', 'Data controller'), t(f'Elif Parlak (Parlak Teknoloji), Ankara. İletişim: {MAIL}', f'Elif Parlak (Parlak Teknoloji), Ankara, Türkiye. Contact: {MAIL}')),
               (t('Hangi veriler', 'What we collect'), t('İletişim formuna yazdığınız ad soyad, şirket, e-posta, telefon, ilgilendiğiniz hizmet ve mesajınız. Formda özel nitelikli kişisel veri paylaşmamanızı rica ederiz.', 'The name, company, e-mail, phone, service of interest and message you enter in the contact form. Please do not share sensitive personal data in the form.')),
@@ -355,7 +373,7 @@ def page(k, l):
     lang = ''.join(f'<a href="{href(k, x)}" lang="{x}" aria-label="{n}"{" aria-current=true" if x == l else ""}>{x.upper()}</a>' for x, n in (('tr', 'Türkçe'), ('en', 'English')))
     cta = '' if k in ('contact', 'privacy') else f'<section class="cta"><div class="in"><p>{t("Sizi en çok ne yavaşlatıyor? Birlikte bakalım.", "What slows you down the most? Let’s look at it together.")}</p><a class="btn" href="{href("contact", l)}">{t("İletişime geçin", "Get in touch")}</a></div></section>'
     return f'''<header class="top"><div class="in"><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><nav aria-label="{t('Ana menü', 'Main menu')}">{ust}</nav><div class="lang">{lang}</div><details class="menu"><summary aria-label="{t('Menü', 'Menu')}"><i></i><i></i><i></i></summary><div>{mob}</div></details></div></header>
-<main>{body(k, l)}</main>{cta}<footer class="end"><div class="in"><div class="g"><div><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><p>{t('Sürprizsiz teslimat, parlak sonuçlar.', 'No surprises, bright results.')}</p></div><div><h3>{t('Hizmetler', 'Services')}</h3>{links(['s0', 's1', 's2', 's3'])}</div><div><h3>{t('Firma', 'Company')}</h3>{links(['approach', 'models', 'experience', 'about'])}</div><div><h3>{t('İletişim', 'Contact')}</h3><a href="mailto:{MAIL}">{MAIL}</a><a href="tel:{TELH}">{TEL}</a><a href="{SAYFA}">LinkedIn</a></div></div><div class="z">© 2026 Parlak Teknoloji, Ankara <a href="{href('privacy', l)}">{t('Aydınlatma metni', 'Privacy notice')}</a></div></div></footer>'''
+<main>{body(k, l)}</main>{cta}<footer class="end"><div class="in"><div class="g"><div><a class="logo" href="{href('home', l)}">{MARK}<b>Parlak <span>Teknoloji</span></b></a><p>{t('Sürprizsiz teslimat, parlak sonuçlar.', 'No surprises, bright results.')}</p></div><div><h3>{t('Hizmetler', 'Services')}</h3>{links(['s0', 's1', 's2', 's3'])}</div><div><h3>{t('Firma', 'Company')}</h3>{links(['approach', 'models', 'experience', 'about', 'posts'])}</div><div><h3>{t('İletişim', 'Contact')}</h3><a href="mailto:{MAIL}">{MAIL}</a><a href="tel:{TELH}">{TEL}</a><a href="{SAYFA}">LinkedIn</a></div></div><div class="z">© 2026 Parlak Teknoloji, Ankara <a href="{href('privacy', l)}">{t('Aydınlatma metni', 'Privacy notice')}</a></div></div></footer>'''
 
 JS = '''{
 document.querySelectorAll('.pan').forEach(p=>{const q=s=>p.querySelector(s),rows=[...p.querySelectorAll('li')],y=q('.y'),n=q('.n'),a=q('.a'),m=q('.gate p'),first=m.cloneNode(true);
@@ -409,8 +427,14 @@ SEO = {  # sayfa: (tr başlık, tr açıklama, en başlık, en açıklama). Baş
  'experience': ('Deneyim: Amerika, İsviçre ve Türkiye projeleri | Parlak Teknoloji', 'Kamu, savunma, bankacılık, sağlık lojistiği ve yapay zekâ projelerinde 18 yıl. Regresyon süresinde %50’ye varan azalma.', 'Experience: US, Swiss and Turkish projects | Parlak Teknoloji', '18 years in public sector, defence, banking, healthcare logistics and AI projects. Regression time cut by up to 50%.'),
  'about': ('Elif Parlak, kurucu: yetkinlikler ve özgeçmiş | Parlak Teknoloji', '18 yıllık yazılım kalitesi ve teslimat deneyimi: test otomasyonu, AI ajanları, bütçe ve ekip yönetimi, savunma ve regüle projeler.', 'Elif Parlak, founder: expertise and background | Parlak Teknoloji', '18 years in software quality and delivery: test automation, AI agents, budgets and teams, defence and regulated projects.'),
  'contact': ('İletişim: projenizi konuşalım | Parlak Teknoloji', 'Yazılım kalitesi, teslimat ya da süreç otomasyonu ihtiyacınızı yazın, e-posta ile dönelim. info@parlakteknoloji.com', 'Contact: let’s talk about your project | Parlak Teknoloji', 'Tell us about your need in software quality, delivery or process automation and we will reply by e-mail. info@parlakteknoloji.com'),
+ 'posts': ('Yazılar: test, release ve yapay zekâ | Parlak Teknoloji', 'Yazılım kalitesi, sürüm yönetimi ve yapay zekâ üzerine sahadan, uygulanabilir yazılar.', 'Articles on testing, releases and AI | Parlak Teknoloji', 'Practical articles from the field on software quality, release management and AI.'),
+ 'p0': ('Go / no-go kararı nasıl verilir? | Parlak Teknoloji', YAZI['p0']['ozet'][0], 'How to make a go / no-go decision | Parlak Teknoloji', YAZI['p0']['ozet'][1]),
  'privacy': ('Aydınlatma metni | Parlak Teknoloji', 'İletişim formunu kullandığınızda kişisel verilerinizin nasıl işlendiğini açıklayan aydınlatma metni.', 'Privacy notice | Parlak Teknoloji', 'How Parlak Teknoloji handles your personal data when you use the contact form.'),
 }
+
+def makale(k, l):
+    y, n, b = YAZI[k], 0 if l == 'tr' else 1, 'https://parlakteknoloji.com'
+    return json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': y['baslik'][n], 'description': y['ozet'][n], 'datePublished': y['tarih'], 'inLanguage': l, 'image': f'{b}/paylasim-{l}.png', 'mainEntityOfPage': b + href(k, l), 'author': {'@type': 'Person', 'name': 'Elif Parlak', 'url': b + href('about', l)}, 'publisher': {'@id': b + '/#firma', '@type': 'Organization', 'name': 'Parlak Teknoloji', 'logo': {'@type': 'ImageObject', 'url': b + '/logo.png'}}}, ensure_ascii=False)
 
 def firma(l):  # arama motorları için firma bilgisi
     b = 'https://parlakteknoloji.com'
@@ -429,8 +453,8 @@ def build():
             open(os.path.join(d, 'index.html'), 'w').write(f'''<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
 <meta name="description" content="{desc}"><link rel="canonical" href="{u}"><link rel="alternate" hreflang="tr" href="{base}{href(k, 'tr')}"><link rel="alternate" hreflang="en" href="{base}{href(k, 'en')}"><link rel="alternate" hreflang="x-default" href="{base}{href(k, 'tr')}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Parlak Teknoloji"><meta property="og:locale" content="{'tr_TR' if l == 'tr' else 'en_US'}"><meta property="og:image" content="{base}/paylasim-{l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-{'<script type="application/ld+json">' + firma(l) + '</script>' if k in ('home', 'about', 'contact') else ''}<link rel="icon" href="/ikon-48.png" sizes="48x48"><link rel="icon" href="/ikon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/ikon-192.png">{FONT}<link rel="stylesheet" href="/stil.css?v={v_}"></head><body><div class="page">{page(k, l)}</div><script src="/site.js?v={v_}" defer></script>{OLCUM}</body></html>''')
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="{'article' if k in YAZI else 'website'}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Parlak Teknoloji"><meta property="og:locale" content="{'tr_TR' if l == 'tr' else 'en_US'}"><meta property="og:image" content="{base}/paylasim-{l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+{'<script type="application/ld+json">' + firma(l) + '</script>' if k in ('home', 'about', 'contact') else '<script type="application/ld+json">' + makale(k, l) + '</script>' if k in YAZI else ''}<link rel="icon" href="/ikon-48.png" sizes="48x48"><link rel="icon" href="/ikon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/ikon-192.png">{FONT}<link rel="stylesheet" href="/stil.css?v={v_}"></head><body><div class="page">{page(k, l)}</div><script src="/site.js?v={v_}" defer></script>{OLCUM}</body></html>''')
     shutil.copytree('varliklar', 'docs', dirs_exist_ok=True)
     open('docs/stil.css', 'w').write(CSS); open('docs/site.js', 'w').write(JS)
     open('docs/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc><lastmod>{datetime.date.today()}</lastmod></url>' for u in urls) + '</urlset>')
