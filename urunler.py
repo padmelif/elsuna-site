@@ -2,7 +2,7 @@
 Durum satırı gerçeği söyler: çalışmayan bir özellik çalışıyor gibi yazılmaz. Ekran görüntülerinde müşteri adı, logosu ya da gerçek kişi verisi olmaz.
 Görsel: varliklar/gorsel/AD.webp, telefonda AD-m.webp gösterilir."""
 def urunler(t):
-    """Sıra ve adlar Elif'in listesidir. plan=True: henüz geliştirilmedi, sayfası bunu açıkça söyler."""
+    """Sıra ve adlar Elif'in listesidir. Depo herkese açıktır: yalnızca geliştirilmiş ürünler yazılır, fikirler buraya konmaz."""
     return {
  'u0': dict(tas='opal', ad='Opal', kisa='Studio Management', satir=t('Pilates, yoga, fitness ve wellness yönetimi.', 'Management for pilates, yoga, fitness and wellness.'),
   durum=t('Çalışıyor. İlk stüdyo denemesinde.', 'Working. On trial with the first studio.'),
@@ -30,20 +30,6 @@ def urunler(t):
   soru=[(t('Telefona indirmek gerekiyor mu?', 'Is there anything to download?'), t('Hayır. Tarayıcıdan açılır, telefonun ana ekranına uygulama gibi eklenir. iPhone ve Android’de çalışır.', 'No. It opens in the browser and can be added to the home screen like an app, on iPhone and Android.')),
         (t('Kartla online ödeme alınabiliyor mu?', 'Can we take card payments online?'), t('Şu anda hayır. Elden ya da havaleyle alınan ödemeler uygulamaya girilir, kalan borç takip edilir.', 'Not at the moment. Cash and bank transfer payments are entered in the app, which tracks what is still owed.')),
         (t('Fiyatı nedir?', 'What does it cost?'), t('Stüdyonuzun ihtiyacına göre yazılı teklif hazırlarız. Kısa bir görüşme yeterli.', 'We prepare a written proposal for your studio’s needs. A short call is enough.'))]),
- 'u1': dict(tas='sapphire', ad='Sapphire', kisa='Business Management', satir=t('İşletme ve operasyon yönetimi.', 'Business and operations management.'), plan=True,
-  durum=t('Planlanıyor.', 'Planned.'),
-  cumle=t('Excel ve WhatsApp’ta kalan işler tek ekranda.', 'Work now stuck in Excel and WhatsApp, on one screen.'),
-  giris=t('Küçük ve büyüyen işletmelerde siparişi biri Excel’e yazıyor, randevuyu bir başkası mesajdan takip ediyor. Sapphire ile bu işleri tek yerde toplamayı planlıyoruz.', 'In small and growing businesses, one person keeps orders in Excel while another follows appointments in messages. With Sapphire we plan to bring this work into one place.'),
-  tablo=[(t('Müşteri kayıtları', 'Customer records'), t('Müşterinin bilgisi, geçmiş işleri ve notları aynı sayfada dursun.', 'Contact details, past work and notes on the same page.')),
-         (t('Günlük işler', 'Daily work'), t('Kimin neyi, ne zamana kadar yapacağı belli olsun.', 'Clear on who does what, and by when.')),
-         (t('Raporlar', 'Reports'), t('Ay sonunda dosya birleştirmek gerekmesin.', 'No more merging files at the end of the month.'))]),
- 'u2': dict(tas='amethyst', ad='Amethyst', kisa='AI & Automation', satir=t('Yapay zekâ ve iş süreçleri.', 'AI and business processes.'), plan=True,
-  durum=t('Planlanıyor.', 'Planned.'),
-  cumle=t('Her gün elle yaptığınız işi yapay zekâ hazırlasın, siz onaylayın.', 'Let AI prepare the work you repeat every day. You approve it.'),
-  giris=t('Aynı bilgiyi bir yerden okuyup başka yere yazmak ekiplerin çok zamanını alıyor. Amethyst ile bu adımları yapay zekâya hazırlatmayı, onayı insanda bırakmayı planlıyoruz.', 'Reading information in one place and typing it into another takes up a lot of a team’s time. With Amethyst we plan to let AI prepare these steps and leave the approval to people.'),
-  tablo=[(t('Tekrar eden adımlar', 'Repeated steps'), t('Gelen talebi okuma, sınıflandırma ve ilgili kişiye iletme.', 'Reading a request, sorting it and passing it to the right person.')),
-         (t('İnsan onayı', 'Human approval'), t('Geri alınması zor hiçbir adım onaysız ilerlemesin.', 'Nothing that is hard to undo goes ahead without approval.')),
-         (t('Kayıt', 'Record'), t('Neyin neden önerildiği ve kimin onayladığı sonradan görülebilsin.', 'What was suggested, why, and who approved it stay visible later.'))]),
  'u3': dict(tas='quartz', ad='Quartz', kisa='Quality Engineering', satir=t('Test, kalite ve otomasyon yönetimi.', 'Test, quality and automation management.'),
   durum=t('Geliştiriliyor. İlk pilot firmaları arıyoruz.', 'In development. We are looking for our first pilot companies.'),
   cumle=t('Bu release çıkabilir mi, hangi servis eksik? Cevabı tek ekranda.', 'Can this release go out, and which service is missing? The answer on one screen.'),
@@ -73,11 +59,4 @@ def urunler(t):
   soru=[(t('Şu anda kullanabilir miyiz?', 'Can we use it now?'), t('Henüz satışta değil. Bu sayfadaki ekranlar, örnek verilerle çalışan denemeden alındı. İlk firmalarla pilot olarak ilerlemek istiyoruz.', 'It is not on sale yet. The screens on this page come from a working trial with sample data. We want to take the first steps as pilots with a few companies.')),
         (t('Kararı yapay zekâ mı veriyor?', 'Does AI make the decision?'), t('Hayır. Öneri, sizinle birlikte yazdığımız kurallardan çıkar ve nedeni ekranda görünür. Yapay zekâyı, dağınık notlardan ve kayıtlardan bilgi toplama işinde kullanmayı planlıyoruz.', 'No. The suggestion comes from rules we write together, and the reason is shown on screen. We plan to use AI for collecting information from scattered notes and records.')),
         (t('Sistemlerimizde bir şey değiştirir mi?', 'Does it change anything in our systems?'), t('Pilotta yalnızca okur. Kayıt açmaz, release başlatmaz.', 'During a pilot it only reads. It does not create records or start releases.'))]),
- 'u4': dict(tas='citrine', ad='Citrine', kisa='Analytics & Intelligence', satir=t('Veri analizi ve karar destek.', 'Data analysis and decision support.'), plan=True,
-  durum=t('Planlanıyor.', 'Planned.'),
-  cumle=t('Veriniz çok, cevabınız az mı? Doğru soruya net cevap.', 'Plenty of data but few answers? A clear answer to the right question.'),
-  giris=t('Rakamlar farklı sistemlerde durunca toplantıda herkes başka bir sayı söylüyor. Citrine ile dağınık veriyi, yöneticinin karar verebileceği tek bir tabloda toplamayı planlıyoruz.', 'When figures sit in different systems, everyone brings a different number to the meeting. With Citrine we plan to bring scattered data into one picture managers can decide on.'),
-  tablo=[(t('Tek kaynak', 'One source'), t('Herkes aynı rakama baksın.', 'Everyone looks at the same number.')),
-         (t('Erken uyarı', 'Early warning'), t('Alışılmışın dışına çıkan bir değer ay sonunu beklemeden fark edilsin.', 'An unusual value is noticed before the end of the month.')),
-         (t('Karar desteği', 'Decision support'), t('Rakamın yanında neyin değiştiği de yazsın.', 'Each figure comes with what has changed.'))]),
  }
