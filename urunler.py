@@ -6,6 +6,8 @@ def urunler(t):
     return {
  'u0': dict(tas='opal', ad='Opal', kisa='Studio Management', satir=t('Pilates, yoga, fitness ve wellness yönetimi.', 'Management for pilates, yoga, fitness and wellness.'),
   durum=t('Çalışıyor. İlk stüdyo denemesinde.', 'Working. On trial with the first studio.'),
+  kim=t('Pilates, yoga ve küçük grup dersi veren stüdyolar; stüdyo sahibi, eğitmenler ve öğrenciler.', 'Pilates, yoga and small group studios: owners, trainers and students.'),
+  konu='opal', cta=t('Demo isteyin', 'Request a demo'),
   cumle=t('Dersler, paketler ve ödemeler tek yerde. Öğrenci yerini telefonundan ayırtır.', 'Classes, packages and payments in one place. Students book from their phones.'),
   giris=t('Pilates, yoga ve küçük grup dersi veren stüdyolar için hazırladık. Kimin kaç hakkı kaldı, ders doldu mu, paketi kimin bitiyor diye defter, Excel ve mesajlar arasında gezmenize gerek kalmaz.', 'Built for studios that teach pilates, yoga and small group classes. No more jumping between a notebook, Excel and messages to see who has credits left, whether a class is full or whose package is ending.'),
   kapak=('studyo-gun', t('Opal gün özeti: salonlara göre dersler, doluluk ve paketi yenilenecek öğrenciler', 'Opal day view: classes by room, occupancy and students whose packages need renewing')), yan=('studyo-ogrenci', t('Öğrencinin telefonu: kalan hak ve sıradaki ders', 'The student’s phone: credits left and the next class')),
@@ -32,6 +34,8 @@ def urunler(t):
         (t('Fiyatı nedir?', 'What does it cost?'), t('Stüdyonuzun ihtiyacına göre yazılı teklif hazırlarız. Kısa bir görüşme yeterli.', 'We prepare a written proposal for your studio’s needs. A short call is enough.'))]),
  'u3': dict(tas='quartz', ad='Quartz', kisa='Quality Engineering', satir=t('Test, kalite ve otomasyon yönetimi.', 'Test, quality and automation management.'),
   durum=t('Geliştiriliyor. İlk pilot firmaları arıyoruz.', 'In development. We are looking for our first pilot companies.'),
+  kim=t('Sık release çıkan, birden fazla servisle çalışan yazılım ekipleri; mühendislik yöneticileri, QA liderleri ve release yöneticileri.', 'Software teams that release often across many services: engineering managers, QA leads and release managers.'),
+  konu='quartz', cta=t('Pilota katılın', 'Join the pilot'),
   cumle=t('Bu release çıkabilir mi, hangi servis eksik? Cevabı tek ekranda.', 'Can this release go out, and which service is missing? The answer on one screen.'),
   giris=t('Task Done görünür ama işin dokunduğu servislerden biri canlıya çıkmamış olabilir. Quartz her iş için gereken servisleri, test sonucunu ve açık hataları yan yana getirir, bir öneri sunar. Son sözü ekibiniz söyler.', 'A task can say Done while one of the services it touches never reached production. Quartz puts the services, test result and open defects for each piece of work side by side and makes a suggestion. Your team has the last word.'),
   kapak=('go-karar', t('Quartz karar listesi: bir iş için No-Go önerisi ve hazır olmayan sipariş servisi', 'Quartz decision list: a No-Go suggestion for one item and the order service that is not ready')), yan=None,

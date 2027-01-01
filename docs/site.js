@@ -7,7 +7,7 @@ a.onclick=()=>{a.hidden=true;y.hidden=n.hidden=false;y.disabled=n.disabled=true;
 rows.forEach((r,i)=>setTimeout(()=>{r.classList.remove('w');if(i===rows.length-1){m.replaceChildren(...first.cloneNode(true).childNodes);y.disabled=n.disabled=false}},700*(i+1)))}});
 document.querySelectorAll('form[data-to]').forEach(f=>{const K='pt-form',els=[...f.querySelectorAll('input,select,textarea')],box=f.querySelector('.ready');
 try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');els.forEach(e=>{if(e.tagName!=='SELECT'&&o[e.name])e.value=o[e.name]})}catch{}
-const E=f.elements,ta=E.mesaj,ct=f.querySelector('.say'),count=()=>{ct.textContent=ta.value.length+' / '+ta.maxLength;ct.classList.toggle('dolu',ta.value.length>=ta.maxLength)};count();
+const E=f.elements,kq=new URLSearchParams(location.search).get('konu'),ko=kq&&[...E.hizmet.options].find(o=>o.dataset.k===kq);if(ko)E.hizmet.value=ko.value;const ta=E.mesaj,ct=f.querySelector('.say'),count=()=>{ct.textContent=ta.value.length+' / '+ta.maxLength;ct.classList.toggle('dolu',ta.value.length>=ta.maxLength)};count();
 const grp=(d,p)=>[d.slice(0,3),d.slice(3,6),d.slice(6,8),d.slice(8,10)].filter(Boolean).join(' ');
 const tel=v=>{v=v.trim();let d=v.replace(/[^0-9]/g,'');if(!d)return v[0]==='+'?'+':'';let plus=v[0]==='+';if(!plus&&d.startsWith('00')){plus=true;d=d.slice(2);if(!d)return '+'}
 if(!plus){d=d.replace(/^0/,'');if(!d)return '0';if(d.startsWith('90'))plus=true;else return '0'+grp(d.slice(0,10))}
